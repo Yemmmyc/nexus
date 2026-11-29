@@ -3,7 +3,16 @@
 **Tagline:** *Predict. Investigate. Recover. Verify.*  
 **Competition:** BUILD 2036 — Digital Infrastructure (DPI · Cybersecurity · Cloud · Trust)
 
-NEXUS is a local, reproducible, AI-enabled infrastructure resilience platform that simulates cascading service failures, correlates monitoring alerts into unified incidents, performs evidence-grounded root-cause investigation, enforces declarative Trust Agent recovery policies with human approval boundaries, executes controlled simulated mitigations, verifies multi-tick SLO recovery, and records every consequential step in an immutable SQLite audit trail.
+NEXUS is a reproducible, AI-enabled infrastructure resilience platform that simulates cascading service failures, correlates monitoring alerts into unified incidents, performs evidence-grounded root-cause investigation, enforces declarative Trust Agent recovery policies with human approval boundaries, executes controlled simulated mitigations, verifies multi-tick SLO recovery, and records every consequential step in an immutable SQLite audit trail.
+
+## Live Demo & Submission Links
+
+- **Demo Video:** [Watch the NEXUS Demonstration (YouTube)](https://youtu.be/kYVamWAx28w)
+- **Live Frontend (Railway):** [https://nexus-frontend-production-ca77a6e1.up.railway.app](https://nexus-frontend-production-ca77a6e1.up.railway.app)
+- **Backend Swagger Documentation:** [https://nexus-production-eb25a6be.up.railway.app/docs](https://nexus-production-eb25a6be.up.railway.app/docs)
+- **GitHub Repository:** [https://github.com/Yemmmyc/nexus](https://github.com/Yemmmyc/nexus)
+
+> **Simulation Notice:** Both the hosted Railway demonstration and local Docker Compose deployment run a safe deterministic infrastructure simulator. NEXUS does not process real payments or modify production infrastructure.
 
 ---
 
@@ -57,7 +66,7 @@ flowchart LR
 
 1. Clone the repository and enter the project directory:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Yemmmyc/nexus.git
    cd nexus
    ```
 2. *(Optional)* Copy `.env.example` to `.env` to customize ports or optional LLM settings (safe defaults work out of the box with no `.env` required):
@@ -105,7 +114,15 @@ See [.env.example](.env.example). Never commit `.env` or real API keys.
 
 ## 6. End-to-End Demonstration Walkthrough
 
-For a timed presenter script, see [docs/09-demo-script.md](docs/09-demo-script.md).
+- **Recorded Demo Video:** [https://youtu.be/kYVamWAx28w](https://youtu.be/kYVamWAx28w)
+- **Timed Presenter Script:** [docs/09-demo-script.md](docs/09-demo-script.md)
+
+### Option A — Deployed Railway Demonstration
+- Open the live frontend at [https://nexus-frontend-production-ca77a6e1.up.railway.app](https://nexus-frontend-production-ca77a6e1.up.railway.app) (and backend Swagger UI at [https://nexus-production-eb25a6be.up.railway.app/docs](https://nexus-production-eb25a6be.up.railway.app/docs)).
+- The hosted Railway instance runs the same simulated NEXUS resilience engine with persistent SQLite storage and preserves a completed simulated recovery lifecycle (`INC-0001` / `PLAN-0001` with `VERIFIED` 2/2 healthy SLO ticks and persisted audit records) for immediate inspection without requiring local setup.
+
+### Option B — Local Docker Compose Simulation Walkthrough
+To reproduce the full fault-injection and recovery lifecycle locally from a clean baseline:
 
 1. Open [http://localhost:5173](http://localhost:5173) and confirm `API: ONLINE` and `SQLite: READY`.
 2. Open **Topology**, click **Inject `db_latency_cascade`**, and click **+1 Tick** six times (or **Start** for ~12s, then **Stop**).
@@ -158,7 +175,7 @@ After completing an incident walkthrough under Docker Compose, run `docker compo
 
 ## 9. Explicit Limitations & Simulation Disclosure
 
-- **100% Local Simulation:** All services, metrics, alerts, and recovery actions are modeled locally inside NEXUS. NEXUS does **not** process real payments, connect to live cloud infrastructure, or execute real OS/shell/Kubernetes commands.
+- **Simulated Infrastructure — No Production Access:** All services, metrics, alerts, transactions, failures, and recovery actions are simulated within NEXUS. Although the application is hosted on Railway, it does not connect to, modify, or execute remediation against real production infrastructure. It does not process real payments or execute real OS, shell, or Kubernetes commands.
 - **Demo Operator Identity:** The human approval endpoints accept an `actor` field (default `sre-operator`) to demonstrate governed authorization boundaries; this is not production SSO/RBAC authentication.
 - **On-Demand Verification Evaluation:** Verification evaluates post-execution telemetry when queried (`GET /api/v1/remediations/{plan_id}/verification` or via the UI verification button) and requires 2 consecutive healthy ticks within a 10-tick window.
 - **Single-Tenant Local SQLite:** SQLite persistence is intended for local, zero-cost reproducibility rather than multi-region production high availability.
